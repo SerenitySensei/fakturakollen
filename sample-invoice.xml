@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2"
+  xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2"
+  xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>
+  <cbc:ID>2026-1001</cbc:ID>
+  <cbc:IssueDate>2026-05-19</cbc:IssueDate>
+  <cbc:DueDate>2026-06-18</cbc:DueDate>
+  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>
+  <cbc:DocumentCurrencyCode>SEK</cbc:DocumentCurrencyCode>
+  <cbc:BuyerReference>AB1234</cbc:BuyerReference>
+  <cac:AccountingSupplierParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0007">5566778899</cbc:EndpointID>
+      <cac:PartyIdentification><cbc:ID>5566778899</cbc:ID></cac:PartyIdentification>
+      <cac:PartyName><cbc:Name>Exempelbolaget AB</cbc:Name></cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:StreetName>Storgatan 1</cbc:StreetName>
+        <cbc:CityName>Stockholm</cbc:CityName>
+        <cbc:PostalZone>11122</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>SE</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyTaxScheme>
+        <cbc:CompanyID>SE556677889901</cbc:CompanyID>
+        <cac:TaxScheme><cbc:ID>VAT</cbc:ID></cac:TaxScheme>
+      </cac:PartyTaxScheme>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Exempelbolaget AB</cbc:RegistrationName>
+        <cbc:CompanyID>5566778899</cbc:CompanyID>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingSupplierParty>
+  <cac:AccountingCustomerParty>
+    <cac:Party>
+      <cbc:EndpointID schemeID="0007">2021000000</cbc:EndpointID>
+      <cac:PartyName><cbc:Name>Exempelmyndigheten</cbc:Name></cac:PartyName>
+      <cac:PostalAddress>
+        <cbc:StreetName>Myndighetsvägen 10</cbc:StreetName>
+        <cbc:CityName>Stockholm</cbc:CityName>
+        <cbc:PostalZone>10333</cbc:PostalZone>
+        <cac:Country><cbc:IdentificationCode>SE</cbc:IdentificationCode></cac:Country>
+      </cac:PostalAddress>
+      <cac:PartyLegalEntity>
+        <cbc:RegistrationName>Exempelmyndigheten</cbc:RegistrationName>
+        <cbc:CompanyID>2021000000</cbc:CompanyID>
+      </cac:PartyLegalEntity>
+    </cac:Party>
+  </cac:AccountingCustomerParty>
+  <cac:PaymentMeans>
+    <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>
+    <cbc:PaymentID>2026-1001</cbc:PaymentID>
+    <cac:PayeeFinancialAccount><cbc:ID>SE3550000000054910000003</cbc:ID></cac:PayeeFinancialAccount>
+  </cac:PaymentMeans>
+  <cac:TaxTotal><cbc:TaxAmount currencyID="SEK">250.00</cbc:TaxAmount></cac:TaxTotal>
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="SEK">1000.00</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="SEK">1000.00</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="SEK">1250.00</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="SEK">1250.00</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>
+  <cac:InvoiceLine>
+    <cbc:ID>1</cbc:ID>
+    <cbc:InvoicedQuantity unitCode="HUR">4</cbc:InvoicedQuantity>
+    <cbc:LineExtensionAmount currencyID="SEK">1000.00</cbc:LineExtensionAmount>
+    <cac:Item><cbc:Name>Konsulttid</cbc:Name></cac:Item>
+    <cac:Price><cbc:PriceAmount currencyID="SEK">250.00</cbc:PriceAmount></cac:Price>
+  </cac:InvoiceLine>
+</Invoice>

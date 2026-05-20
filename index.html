@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="sv">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Fakturakollen för offentlig sektor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Förhandskontroll av e-faktura</p>
+          <h1 id="page-title">Kontrollera fakturan innan den skickas till svensk offentlig sektor</h1>
+          <p class="lede">
+            Ladda upp en XML-faktura och få en snabb bedömning av om den innehåller vanliga krav för
+            Peppol BIS Billing 3 och EN 16931.
+          </p>
+          <div class="hero-actions">
+            <a class="button primary" href="#upload">Ladda upp faktura</a>
+            <button class="button secondary" id="loadSample" type="button">Prova med exempelfaktura</button>
+          </div>
+        </div>
+
+        <div class="invoice-visual" aria-hidden="true">
+          <div class="paper">
+            <div class="paper-head">
+              <span></span>
+              <strong>FAKTURA</strong>
+            </div>
+            <div class="paper-grid">
+              <span></span><span></span><span></span><span></span>
+              <span></span><span></span><span></span><span></span>
+            </div>
+            <div class="paper-lines">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <div class="paper-total">
+              <span></span>
+              <b></b>
+            </div>
+          </div>
+          <div class="signal">
+            <span>Peppol</span>
+            <strong>EN 16931</strong>
+          </div>
+        </div>
+      </section>
+
+      <section class="workspace" id="upload">
+        <div class="upload-panel">
+          <div class="panel-heading">
+            <p class="eyebrow">Steg 1</p>
+            <h2>Ladda upp eller klistra in fakturan</h2>
+          </div>
+
+          <label class="dropzone" for="invoiceFile" id="dropzone">
+            <input id="invoiceFile" type="file" accept=".xml,text/xml,application/xml" />
+            <span class="drop-title">Välj XML-fil eller dra den hit</span>
+            <span class="drop-copy">Bäst stöd för UBL/Peppol BIS Billing 3. PDF kan inte valideras lika säkert.</span>
+          </label>
+
+          <label class="textarea-label" for="xmlInput">XML-innehåll</label>
+          <textarea id="xmlInput" spellcheck="false" placeholder="Klistra in fakturans XML här..."></textarea>
+
+          <div class="control-row">
+            <button class="button primary" id="analyzeButton" type="button">Kontrollera faktura</button>
+            <button class="button ghost" id="clearButton" type="button">Rensa</button>
+          </div>
+        </div>
+
+        <aside class="guidance" aria-labelledby="guidance-title">
+          <div class="panel-heading">
+            <p class="eyebrow">Steg 2</p>
+            <h2 id="guidance-title">Det här kontrolleras</h2>
+          </div>
+          <ul class="checklist">
+            <li>Format och tecken på Peppol BIS Billing 3</li>
+            <li>Fakturanummer, datum, valuta och totalsummor</li>
+            <li>Köpare, säljare och organisationsuppgifter</li>
+            <li>Moms, fakturarader och rimliga beloppssummeringar</li>
+            <li>Betalningsuppgifter och referens till beställare</li>
+          </ul>
+          <p class="note">
+            Resultatet är en förhandskontroll. Vissa myndigheter kräver extra referens, ordernummer
+            eller särskilda fakturainstruktioner.
+          </p>
+        </aside>
+      </section>
+
+      <section class="result-section" aria-live="polite">
+        <div class="result-header">
+          <div>
+            <p class="eyebrow">Steg 3</p>
+            <h2>Resultat</h2>
+          </div>
+          <div class="score" id="score">Ingen faktura kontrollerad</div>
+        </div>
+
+        <div class="summary-grid" id="summaryGrid">
+          <div>
+            <span class="summary-label">Format</span>
+            <strong id="formatSummary">Väntar på faktura</strong>
+          </div>
+          <div>
+            <span class="summary-label">Fel</span>
+            <strong id="errorCount">0</strong>
+          </div>
+          <div>
+            <span class="summary-label">Varningar</span>
+            <strong id="warningCount">0</strong>
+          </div>
+        </div>
+
+        <div class="next-steps" id="nextSteps">
+          <h3>Vad ska jag göra nu?</h3>
+          <p>Ladda upp eller klistra in en faktura så sammanfattar vi de viktigaste åtgärderna här.</p>
+        </div>
+
+        <div class="findings" id="findings">
+          <article class="empty-state">
+            <h3>Här visas kontrollen</h3>
+            <p>Ladda upp en faktura eller använd exempelfakturan för att se vilka uppgifter som saknas.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
